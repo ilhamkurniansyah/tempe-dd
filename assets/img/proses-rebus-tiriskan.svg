@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi kedelai direbus di dalam panci di atas kompor lalu ditiriskan">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf6e7"/>
+      <stop offset="100%" stop-color="#f2ece0"/>
+    </linearGradient>
+    <linearGradient id="ppot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e7edf0"/>
+      <stop offset="28%" stop-color="#ffffff"/>
+      <stop offset="62%" stop-color="#ccd8de"/>
+      <stop offset="100%" stop-color="#9fafb7"/>
+    </linearGradient>
+    <linearGradient id="plid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dbe4e9"/>
+      <stop offset="45%" stop-color="#fbfdfe"/>
+      <stop offset="100%" stop-color="#a9b8c0"/>
+    </linearGradient>
+    <linearGradient id="pflame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0ac48"/>
+      <stop offset="55%" stop-color="#c9922e"/>
+      <stop offset="100%" stop-color="#a9761d"/>
+    </linearGradient>
+    <filter id="psh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="260" fill="url(#pbg)"/>
+  <circle cx="200" cy="146" r="106" fill="#ffffff" opacity=".5"/>
+
+  <!-- steam -->
+  <g stroke="#c7b48c" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55">
+    <path d="M168 92c-9-12 8-20 0-33"/>
+    <path d="M200 84c-10-14 9-23 0-37"/>
+    <path d="M232 92c-9-12 8-20 0-33"/>
+  </g>
+
+  <!-- stove -->
+  <rect x="52" y="196" width="296" height="16" rx="8" fill="#3b453a" opacity=".85"/>
+  <rect x="52" y="196" width="296" height="5" rx="2.5" fill="#6b7568" opacity=".7"/>
+
+  <!-- flame -->
+  <g>
+    <path d="M150 196c-6-16 6-24 12-32 2 10 10 12 10 22 0 8-6 12-11 12s-9-4-11-2Z" fill="url(#pflame)" opacity=".9"/>
+    <path d="M188 196c-5-14 5-21 10-28 2 9 9 11 9 19 0 7-5 11-10 11s-7-4-9-2Z" fill="url(#pflame)"/>
+    <path d="M226 196c-5-14 5-21 10-28 2 9 9 11 9 19 0 7-5 11-10 11s-7-4-9-2Z" fill="url(#pflame)" opacity=".9"/>
+    <path d="M128 196c-4-11 4-16 8-22 2 7 7 8 7 15 0 6-4 9-7 9s-6-3-8-2Z" fill="url(#pflame)" opacity=".55"/>
+    <path d="M254 196c-4-11 4-16 8-22 2 7 7 8 7 15 0 6-4 9-7 9s-6-3-8-2Z" fill="url(#pflame)" opacity=".55"/>
+  </g>
+
+  <!-- pot shadow -->
+  <ellipse cx="200" cy="199" rx="128" ry="13" fill="#6f7f66" opacity=".2" filter="url(#psh)"/>
+
+  <!-- handles -->
+  <path d="M74 130c-18 0-24 10-24 18s8 16 22 16" fill="none" stroke="#a9b8c0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M326 130c18 0 24 10 24 18s-8 16-22 16" fill="none" stroke="#a9b8c0" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- pot body -->
+  <path d="M72 108h256v62c0 16-12 26-28 26H100c-16 0-28-10-28-26Z" fill="url(#ppot)" stroke="#93a4ac" stroke-width="2"/>
+  <ellipse cx="200" cy="108" rx="128" ry="20" fill="url(#plid)" stroke="#93a4ac" stroke-width="2"/>
+  <ellipse cx="200" cy="108" rx="112" ry="14" fill="#eaf0f3" opacity=".75"/>
+
+  <!-- lid rim + knob -->
+  <rect x="68" y="100" width="264" height="10" rx="5" fill="#c2cfd5"/>
+  <rect x="186" y="76" width="28" height="16" rx="7" fill="#a9b8c0"/>
+  <ellipse cx="200" cy="74" rx="16" ry="7" fill="#cbd7dc"/>
+
+  <!-- highlight -->
+  <path d="M92 118v48c0 8 4 14 10 18" stroke="#ffffff" stroke-width="4" opacity=".5" fill="none" stroke-linecap="round"/>
+
+  <!-- soybeans beside pot -->
+  <g fill="#e7d4a4" stroke="#c9b47f" stroke-width="1">
+    <ellipse cx="96" cy="182" rx="7.5" ry="5.4" transform="rotate(-14 96 182)"/>
+    <ellipse cx="112" cy="188" rx="6.6" ry="4.8" transform="rotate(16 112 188)"/>
+  </g>
+  <g fill="#e7d4a4" stroke="#c9b47f" stroke-width="1">
+    <ellipse cx="300" cy="184" rx="7" ry="5" transform="rotate(20 300 184)"/>
+    <ellipse cx="314" cy="190" rx="6.2" ry="4.5" transform="rotate(-10 314 190)"/>
+  </g>
+
+  <!-- colander hint -->
+  <g opacity=".9">
+    <path d="M330 62h44c0 18-10 28-22 28s-22-10-22-28Z" fill="#dbe4e9" stroke="#a9b8c0" stroke-width="2"/>
+    <path d="M320 66h12M372 66h12" stroke="#a9b8c0" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#a9b8c0" opacity=".8">
+      <circle cx="340" cy="72" r="1.8"/>
+      <circle cx="350" cy="78" r="1.8"/>
+      <circle cx="360" cy="72" r="1.8"/>
+      <circle cx="354" cy="70" r="1.6"/>
+    </g>
+  </g>
+</svg>

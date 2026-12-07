@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Tempe Jumbo bungkus plastik">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf6e6"/><stop offset="100%" stop-color="#f0e6cd"/>
+    </linearGradient>
+    <linearGradient id="tp" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#fffdf6"/><stop offset="48%" stop-color="#f7edcf"/><stop offset="100%" stop-color="#e6d6aa"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".65"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity=".1"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+    <pattern id="b" width="15" height="13" patternUnits="userSpaceOnUse">
+      <ellipse cx="4" cy="3.5" rx="2.5" ry="1.9" fill="#dcc796"/>
+      <ellipse cx="10.5" cy="9" rx="2.2" ry="1.7" fill="#e4d2a6"/>
+      <ellipse cx="7" cy="10.5" rx="1.3" ry="1" fill="#cdb987" opacity=".7"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="118" fill="#ffffff" opacity=".55"/>
+  <ellipse cx="204" cy="238" rx="132" ry="20" fill="#8a7550" opacity=".22" filter="url(#sh)"/>
+  <g transform="rotate(-3 200 150)">
+    <rect x="52" y="86" width="296" height="140" rx="12" fill="url(#tp)"/>
+    <rect x="52" y="86" width="296" height="140" rx="12" fill="url(#b)" opacity=".9"/>
+    <rect x="52" y="86" width="296" height="16" rx="8" fill="#fffefb" opacity=".9"/>
+    <rect x="52" y="86" width="296" height="140" rx="12" fill="none" stroke="#c9b47f" stroke-width="1.6"/>
+    <rect x="44" y="74" width="312" height="164" rx="16" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M60 96c60-12 150-14 214-8" stroke="#fff" stroke-width="5" opacity=".55" fill="none" stroke-linecap="round"/>
+    <path d="M70 208c70 10 170 8 250-6" stroke="#fff" stroke-width="3" opacity=".3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

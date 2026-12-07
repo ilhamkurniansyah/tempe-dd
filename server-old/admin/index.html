@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin — Tempe DD</title>
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================== LOGIN -->
+<div class="login" id="loginView" hidden>
+  <form class="login__card" id="loginForm" autocomplete="on">
+    <div class="login__brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="15" height="10" rx="2.2"/>
+          <path d="M8 10.5v3M11.5 10v4M15 10.5v3"/>
+          <path d="M21 9.5c0 2.5-1.5 4.5-3.5 4.5"/>
+        </svg>
+      </span>
+      <div>
+        <h1>Tempe DD</h1>
+        <p>Panel Admin</p>
+      </div>
+    </div>
+
+    <label class="field">
+      <span>Username</span>
+      <input name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false">
+    </label>
+
+    <label class="field">
+      <span>Password</span>
+      <input name="password" type="password" required autocomplete="current-password">
+    </label>
+
+    <p class="form-error" id="loginError" hidden></p>
+
+    <button class="btn btn--primary btn--block" type="submit">Masuk</button>
+    <p class="login__hint">Belum punya akun? Jalankan <code>npm run seed</code> di folder <code>server</code>.</p>
+  </form>
+</div>
+
+<!-- ================================================================= APP -->
+<div class="app" id="appView" hidden>
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="mark mark--sm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="15" height="10" rx="2.2"/>
+          <path d="M8 10.5v3M11.5 10v4M15 10.5v3"/>
+          <path d="M21 9.5c0 2.5-1.5 4.5-3.5 4.5"/>
+        </svg>
+      </span>
+      <div>
+        <strong>Tempe DD</strong>
+        <span>Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar__nav" id="nav">
+      <button class="navitem is-active" data-page="dashboard">Dashboard</button>
+      <button class="navitem" data-page="orders">Pesanan <em id="badgeOrders" hidden></em></button>
+      <button class="navitem" data-page="products">Produk &amp; Stok</button>
+      <button class="navitem" data-page="settings">Pengaturan</button>
+    </nav>
+
+    <div class="sidebar__foot">
+      <a href="/" target="_blank" rel="noopener" class="sidebar__link">Lihat website &nearr;</a>
+      <p class="sidebar__user" id="userLabel"></p>
+      <button class="btn btn--ghost btn--sm btn--block" id="logoutBtn" type="button">Keluar</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="topbar__toggle" id="menuToggle" type="button" aria-label="Buka menu">☰</button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="topbar__right">
+        <span class="clock" id="clock"></span>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <!-- ------------------------------------------------------ DASHBOARD -->
+    <section class="page" id="page-dashboard">
+      <div class="stats" id="stats"></div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel__head">
+            <h3>Pesanan terbaru</h3>
+            <button class="linkbtn" data-page="orders">Lihat semua</button>
+          </div>
+          <div class="tablewrap"><table class="table" id="recentTable"></table></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><h3>Stok perlu diisi</h3></div>
+          <div class="tablewrap"><table class="table" id="lowStockTable"></table></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>Terjual 30 hari terakhir</h3></div>
+        <div class="tablewrap"><table class="table" id="topTable"></table></div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- ORDERS -->
+    <section class="page" id="page-orders" hidden>
+      <div class="toolbar">
+        <input type="search" id="orderSearch" placeholder="Cari kode, nama, atau nomor HP…" autocomplete="off">
+        <select id="orderStatus">
+          <option value="">Semua status</option>
+          <option value="baru">Baru</option>
+          <option value="dikonfirmasi">Dikonfirmasi</option>
+          <option value="disiapkan">Disiapkan</option>
+          <option value="dikirim">Dikirim</option>
+          <option value="selesai">Selesai</option>
+          <option value="dibatalkan">Dibatalkan</option>
+        </select>
+        <a class="btn btn--ghost btn--sm" id="exportBtn" href="/api/admin/export/orders.csv">Ekspor CSV</a>
+      </div>
+      <div class="panel">
+        <div class="tablewrap"><table class="table table--orders" id="ordersTable"></table></div>
+        <p class="empty" id="ordersEmpty" hidden>Tidak ada pesanan yang cocok.</p>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- PRODUCTS -->
+    <section class="page" id="page-products" hidden>
+      <div class="toolbar">
+        <p class="toolbar__hint">Ubah stok tiap pagi, lalu klik <strong>Simpan stok</strong>.</p>
+        <button class="btn btn--primary btn--sm" id="saveStockBtn" type="button">Simpan stok</button>
+        <button class="btn btn--ghost btn--sm" id="addProductBtn" type="button">+ Produk baru</button>
+      </div>
+      <div class="panel">
+        <div class="tablewrap"><table class="table table--products" id="productsTable"></table></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- SETTINGS -->
+    <section class="page" id="page-settings" hidden>
+      <form class="panel form" id="settingsForm">
+        <div class="panel__head"><h3>Informasi usaha</h3></div>
+
+        <div class="form-grid">
+          <label class="field"><span>Nama usaha</span><input name="business_name" maxlength="60" required></label>
+          <label class="field"><span>Tagline</span><input name="tagline" maxlength="60"></label>
+          <label class="field"><span>Nomor WhatsApp</span><input name="wa_number" placeholder="6281234567890" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" maxlength="100"></label>
+          <label class="field field--full"><span>Alamat</span><textarea name="address" rows="2" maxlength="300"></textarea></label>
+          <label class="field"><span>Jam buka</span><input name="hours" maxlength="100"></label>
+          <label class="field"><span>Pengumuman di website</span><input name="announcement" maxlength="200" placeholder="Kosongkan kalau tidak ada"></label>
+          <label class="field field--full"><span>Catatan pengiriman</span><input name="delivery_note" maxlength="300"></label>
+          <label class="field"><span>Minimum pesanan (Rp)</span><input name="min_order" type="number" min="0" step="1000"></label>
+          <label class="field"><span>Ongkir tetap (Rp)</span><input name="shipping_fee" type="number" min="0" step="1000"></label>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" name="order_open" id="orderOpen">
+          <span>Terima pesanan dari website</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">Simpan pengaturan</button>
+        </div>
+      </form>
+
+      <form class="panel form" id="passwordForm">
+        <div class="panel__head"><h3>Ganti password</h3></div>
+        <div class="form-grid">
+          <label class="field"><span>Password lama</span><input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label class="field"><span>Password baru (min. 8)</span><input name="newPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--primary" type="submit">Ganti password</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- ============================================================== MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal__close" id="modalClose" type="button" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

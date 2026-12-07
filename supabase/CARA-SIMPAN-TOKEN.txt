@@ -1,0 +1,14 @@
+# Simpan token Supabase (sekali pakai)
+
+Setelah generate token di https://supabase.com/dashboard/account/tokens,
+jalankan perintah ini di PowerShell (ganti token di bawah):
+
+```powershell
+Set-Content -Path "$env:USERPROFILE\.config\opencode\secrets\supabase.txt" -Value "sbp_TOKEN_ANDA" -NoNewline
+```
+
+Atau tempel token ke file `C:\Users\ilham\.config\opencode\secrets\supabase.txt`
+dengan Notepad (satu baris, tanpa spasi/kutip).
+
+Setelah itu bilang "sudah" — sisanya saya kerjakan:
+bikin project, jalankan schema.sql, isi config.js, uji pesanan end-to-end.

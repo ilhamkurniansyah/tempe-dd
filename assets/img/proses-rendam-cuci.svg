@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Ilustrasi kedelai direndam dan dicuci di dalam baskom berisi air">
+  <defs>
+    <linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf7e8"/>
+      <stop offset="100%" stop-color="#eef3e6"/>
+    </linearGradient>
+    <linearGradient id="rwater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe4dc"/>
+      <stop offset="100%" stop-color="#a9cfc3"/>
+    </linearGradient>
+    <linearGradient id="rbowl" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="60%" stop-color="#f2e8d2"/>
+      <stop offset="100%" stop-color="#ddcfae"/>
+    </linearGradient>
+    <linearGradient id="rmetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dfe6ea"/>
+      <stop offset="50%" stop-color="#b7c5cc"/>
+      <stop offset="100%" stop-color="#8e9ea7"/>
+    </linearGradient>
+    <linearGradient id="rjet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bcdcd2" stop-opacity=".95"/>
+      <stop offset="100%" stop-color="#d8ece6" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="rsh" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="260" fill="url(#rbg)"/>
+  <circle cx="200" cy="150" r="104" fill="#ffffff" opacity=".5"/>
+
+  <!-- tap / faucet -->
+  <g>
+    <rect x="60" y="20" width="16" height="34" rx="6" fill="url(#rmetal)"/>
+    <path d="M68 46h44a14 14 0 0 1 14 14v10" fill="none" stroke="#aab8bf" stroke-width="14" stroke-linecap="round"/>
+    <rect x="112" y="62" width="16" height="18" rx="5" fill="#9dabb2"/>
+    <circle cx="120" cy="34" r="9" fill="#c9922e" opacity=".85"/>
+    <rect x="114" y="30" width="12" height="8" rx="4" fill="#f8eccd"/>
+  </g>
+
+  <!-- water jet -->
+  <rect x="113" y="74" width="14" height="52" rx="7" fill="url(#rjet)"/>
+  <g fill="#a9cfc3" opacity=".9">
+    <circle cx="107" cy="100" r="3"/>
+    <circle cx="133" cy="92" r="2.4"/>
+    <circle cx="104" cy="122" r="2.6"/>
+  </g>
+
+  <!-- splash -->
+  <g stroke="#9ecbbd" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".8">
+    <path d="M96 132c-8-8-12-14-13-20"/>
+    <path d="M146 130c8-7 12-12 14-18"/>
+  </g>
+
+  <!-- bowl shadow -->
+  <ellipse cx="200" cy="222" rx="126" ry="16" fill="#6f7f66" opacity=".18" filter="url(#rsh)"/>
+
+  <!-- bowl body -->
+  <path d="M62 126h276c0 60-62 100-138 100S62 186 62 126Z" fill="url(#rbowl)" stroke="#cdbb93" stroke-width="2"/>
+  <ellipse cx="200" cy="126" rx="138" ry="24" fill="#fffdf7" stroke="#d8c9a6" stroke-width="2"/>
+
+  <!-- water surface -->
+  <ellipse cx="200" cy="129" rx="126" ry="19" fill="url(#rwater)"/>
+  <ellipse cx="200" cy="127" rx="112" ry="14" fill="#e2f1eb" opacity=".45"/>
+
+  <!-- soaked soybeans -->
+  <g fill="#e7d4a4" stroke="#c9b47f" stroke-width="1">
+    <ellipse cx="150" cy="126" rx="10" ry="7" transform="rotate(-16 150 126)"/>
+    <ellipse cx="178" cy="132" rx="9.5" ry="6.6" transform="rotate(10 178 132)"/>
+    <ellipse cx="208" cy="125" rx="10" ry="7.2" transform="rotate(-6 208 125)"/>
+    <ellipse cx="236" cy="131" rx="9" ry="6.4" transform="rotate(22 236 131)"/>
+    <ellipse cx="262" cy="126" rx="9.6" ry="6.8" transform="rotate(-12 262 126)"/>
+    <ellipse cx="192" cy="137" rx="8.6" ry="6" transform="rotate(6 192 137)"/>
+    <ellipse cx="224" cy="139" rx="8.2" ry="5.8" transform="rotate(-20 224 139)"/>
+    <ellipse cx="164" cy="139" rx="8" ry="5.6" transform="rotate(14 164 139)"/>
+    <ellipse cx="249" cy="138" rx="8.4" ry="5.9" transform="rotate(-4 249 138)"/>
+  </g>
+
+  <!-- ripples -->
+  <g stroke="#ffffff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M138 120c14-4 28-5 42-3"/>
+    <path d="M228 143c16 3 30 2 42-2"/>
+  </g>
+
+  <!-- bubbles -->
+  <g fill="#ffffff" opacity=".75">
+    <circle cx="120" cy="112" r="4.5"/>
+    <circle cx="286" cy="108" r="3.6"/>
+    <circle cx="300" cy="118" r="2.4"/>
+    <circle cx="106" cy="122" r="2.6"/>
+  </g>
+
+  <!-- clean water cup / highlight -->
+  <path d="M84 158c14 26 42 44 78 52" stroke="#ffffff" stroke-width="5" opacity=".4" fill="none" stroke-linecap="round"/>
+</svg>
